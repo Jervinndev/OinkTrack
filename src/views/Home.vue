@@ -60,7 +60,7 @@ const insights = [
     <main ref="homeRoot">
         <!-- Hero boss -->
         <section id="home" class="w-full flex items-center justify-center p-4 2xl:pt-45 pt-25">
-            <div class="grid 2xl:grid-cols-2 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
+            <div class="grid 2xl:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
                 <div data-reveal>
                     <h1
                         class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-13">
@@ -78,15 +78,16 @@ const insights = [
                 </div>
                 <div class="relative flex" data-reveal>
                     <img src="/src/assets/OinkTrackDashboard.png" alt=""
-                        class="absolute 2xl:-top-10 -top-5 2xl:left-50 right-0 z-10 2xl:h-180 h-100 drop-shadow-2xl">
-                    <img src="/src/assets/OinkTrackOnboarding.png" alt="" class="2xl:h-180 h-100 drop-shadow-2xl">
+                        class="absolute 2xl:-top-10 -top-5 2xl:left-50 right-0 md:left-20 z-10 2xl:h-180 md:h-150 h-100 drop-shadow-2xl">
+                    <img src="/src/assets/OinkTrackOnboarding.png" alt=""
+                        class="2xl:h-180 h-100 md:h-150 drop-shadow-2xl">
                 </div>
             </div>
         </section>
 
         <!-- Features boss -->
         <section id="features" class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10">
-            <div class="grid 2xl:grid-cols-3 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
+            <div class="grid 2xl:grid-cols-3 md:grid-cols-3 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
                 <div v-for="Fea in features" :key="Fea.id" data-reveal class="bg-white p-6 rounded-3xl">
                     <div class="flex flex-col gap-3">
                         <component :is="Fea.icon" class="text-primary" />
@@ -107,7 +108,7 @@ const insights = [
                 <div data-reveal class="flex flex-col gap-4">
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">How it works</p>
                     <h1
-                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-15">
+                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-12">
                         A simple way to manage your expenses
                     </h1>
                     <p class="font-medium text-third">Get started in three easy steps and keep your everyday spending
@@ -131,7 +132,7 @@ const insights = [
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">Your money at a
                         glance</p>
                     <h1
-                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-15">
+                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-12">
                         Make smarter choices with a clear spending overview
                     </h1>
                     <p class="font-medium text-third">See your activity, understand your spending patterns, and know how

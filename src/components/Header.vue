@@ -1,5 +1,12 @@
+<script setup>
+import { ref } from 'vue'
+import { Menu, X } from '@lucide/vue'
+
+const isMenuOpen = ref(false)
+</script>
+
 <template>
-    <section class="w-full flex items-center justify-center p-4 fixed z-100 bg-white">
+    <section class="w-full flex flex-col items-center justify-center p-4 fixed z-100 bg-white">
         <header class="mx-auto max-w-7xl w-full flex items-center justify-between">
             <div class="flex items-center  gap-2">
                 <img src="/src/assets/OinkTrackLogo.jpg" alt="" class="2xl:h-15 h-13 rounded-xl">
@@ -13,14 +20,33 @@
                     <a href="#home">Home</a>
                     <a href="#features">Features</a>
                     <a href="">FAQ</a>
-                    <a href="">How it works</a>
+                    <a href="#how-it-works">How it works</a>
                 </ul>
             </nav>
             <div>
                 <button
-                    class="p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
+                    class="2xl:flex hidden p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
                     Apk</button>
             </div>
+            <button type="button" class="2xl:hidden rounded-lg p-2 text-secondary bg-rose-50"
+                :aria-expanded="isMenuOpen" aria-controls="mobile-navigation"
+                :aria-label="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+                @click="isMenuOpen = !isMenuOpen">
+                <X v-if="isMenuOpen" aria-hidden="true" />
+                <Menu v-else aria-hidden="true" />
+            </button>
         </header>
+        <nav v-show="isMenuOpen" id="mobile-navigation"
+            class="2xl:hidden mx-auto mt-4 w-full max-w-7xl border-t border-rose-100 pt-4">
+            <ul class="flex flex-col gap-4 font-Montserrat font-medium text-secondary">
+                <li><a href="#home" @click="isMenuOpen = false">Home</a></li>
+                <li><a href="#features" @click="isMenuOpen = false">Features</a></li>
+                <li><a href="" @click="isMenuOpen = false">FAQ</a></li>
+                <li><a href="#how-it-works" @click="isMenuOpen = false">How it works</a></li>
+                <button
+                    class="p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
+                    Apk</button>
+            </ul>
+        </nav>
     </section>
 </template>
