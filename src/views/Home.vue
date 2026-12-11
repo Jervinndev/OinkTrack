@@ -71,7 +71,7 @@ const faqItems = [
             <div class="grid 2xl:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
                 <div data-reveal>
                     <h1
-                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-13">
+                        class="2xl:text-6xl md:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-13">
                         Manage your <span class="text-white p-2 bg-primary">Expenses</span> All the
                         time</h1>
                     <p class="mt-4 font-Montserrat font-medium">Track your daily income and expenses, see where your
