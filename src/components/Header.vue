@@ -9,7 +9,7 @@ const isMenuOpen = ref(false)
     <section class="w-full flex flex-col items-center justify-center p-4 fixed z-100 bg-white">
         <header class="mx-auto max-w-7xl w-full flex items-center justify-between">
             <div class="flex items-center  gap-2">
-                <img src="/src/assets/OinkTrackLogo.jpg" alt="" class="2xl:h-15 h-13 rounded-xl">
+                <img src="/src/assets/OinkTrackLogo.jpg" alt="" class="h-12 rounded-xl">
                 <div class="text-secondary">
                     <h1 class="font-bold text-xl font-Montserrat">OinkTrack</h1>
                     <h2 class="font-Outfit">Expenses Tracker</h2>

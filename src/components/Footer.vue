@@ -3,7 +3,7 @@
         <div class="grid 2xl:grid-cols-4 grid-cols-1 gap-8 mx-auto max-w-7xl w-full">
             <div>
                 <div class="flex items-center  gap-2">
-                    <img src="/src/assets/OinkTrackLogo.jpg" alt="" class="h-13 rounded-xl">
+                    <img src="/src/assets/OinkTrackLogo.jpg" alt="" class="h-12 rounded-xl">
                     <div class="text-white">
                         <h1 class="font-bold text-xl font-Montserrat">OinkTrack</h1>
                         <h2 class="font-Outfit text-white/70">Expenses Tracker</h2>
@@ -39,7 +39,8 @@
                 </ul>
             </div>
         </div>
-        <div class="flex items-center justify-between mx-auto mt-8 w-full max-w-7xl border-t border-white/20 pt-4 text-center text-sm text-white/60">
+        <div
+            class="flex items-center justify-between mx-auto mt-8 w-full max-w-7xl border-t border-white/20 pt-4 text-center text-sm text-white/60">
             <p>&copy; 2026 OinkTrack. All rights reserved.</p>
             <p class="mt-1">Designed and developed by Jervin.</p>
         </div>
