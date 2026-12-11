@@ -6,8 +6,7 @@ const isMenuOpen = ref(false)
 </script>
 
 <template>
-    <section class="w-full flex flex-col items-center justify-center p-4 fixed z-100 bg-white/90 bg-blend-multiply bg-blur-xl
-        ">
+    <section class="w-full flex flex-col items-center justify-center p-4 fixed z-100 bg-white/95 backdrop-blur-xl">
         <header class="mx-auto max-w-7xl w-full flex items-center justify-between">
             <div class="flex items-center  gap-2">
                 <img src="/src/assets/OinkTrackLogo.jpg" alt="" class="h-12 rounded-xl">
