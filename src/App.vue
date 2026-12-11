@@ -4,7 +4,7 @@ import Footer from './components/Footer.vue';
 </script>
 
 <template>
-  <section class="bg-rose-50/40 overflow-hidden">
+  <section class="bg-rose-50/20 overflow-hidden">
     <Header />
     <main>
       <router-view />

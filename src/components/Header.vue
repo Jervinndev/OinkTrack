@@ -6,13 +6,13 @@ const isMenuOpen = ref(false)
 </script>
 
 <template>
-    <section class="w-full flex flex-col items-center justify-center p-4 fixed z-100 bg-white/95 backdrop-blur-xl">
+    <section class="header-section w-full flex flex-col items-center justify-center p-4 fixed z-100 bg-white/98">
         <header class="mx-auto max-w-7xl w-full flex items-center justify-between">
             <div class="flex items-center  gap-2">
                 <img src="/src/assets/OinkTrackLogo.jpg" alt="" class="h-12 rounded-xl">
                 <div class="text-secondary">
                     <h1 class="font-bold text-xl font-Montserrat">OinkTrack</h1>
-                    <h2 class="font-Outfit">Expenses Tracker</h2>
+                    <h2 class="font-Outfit text-sm">Expenses Tracker</h2>
                 </div>
             </div>
             <nav class="2xl:flex hidden">
@@ -36,17 +36,38 @@ const isMenuOpen = ref(false)
                 <Menu v-else aria-hidden="true" />
             </button>
         </header>
-        <nav v-show="isMenuOpen" id="mobile-navigation"
-            class="2xl:hidden mx-auto mt-4 w-full max-w-7xl border-t border-rose-100 pt-4">
-            <ul class="flex flex-col gap-4 font-Montserrat font-medium text-secondary">
-                <li><a href="#home" @click="isMenuOpen = false">Home</a></li>
-                <li><a href="#features" @click="isMenuOpen = false">Features</a></li>
-                <li><a href="#faq" @click="isMenuOpen = false">FAQ</a></li>
-                <li><a href="#how-it-works" @click="isMenuOpen = false">How it works</a></li>
-                <button
-                    class="p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
-                    Apk</button>
-            </ul>
-        </nav>
+        <Transition name="mobile-menu">
+            <nav v-if="isMenuOpen" id="mobile-navigation"
+                class="2xl:hidden mx-auto mt-4 w-full max-w-7xl border-t border-rose-100 pt-4">
+                <ul class="flex flex-col gap-4 font-Montserrat font-medium text-secondary">
+                    <li><a href="#home" @click="isMenuOpen = false">Home</a></li>
+                    <li><a href="#features" @click="isMenuOpen = false">Features</a></li>
+                    <li><a href="#faq" @click="isMenuOpen = false">FAQ</a></li>
+                    <li><a href="#how-it-works" @click="isMenuOpen = false">How it works</a></li>
+                    <button
+                        class="p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
+                        Apk</button>
+                </ul>
+            </nav>
+        </Transition>
     </section>
 </template>
+
+<style scoped>
+.header-section {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.mobile-menu-enter-active,
+.mobile-menu-leave-active {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.mobile-menu-enter-from,
+.mobile-menu-leave-to {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+</style>

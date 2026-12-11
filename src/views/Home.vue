@@ -71,16 +71,19 @@ const faqItems = [
             <div class="grid 2xl:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
                 <div data-reveal>
                     <h1
-                        class="2xl:text-6xl md:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-13">
+                        class="2xl:w-md w-auto 2xl:text-6xl md:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-13">
                         Manage your <span class="text-white p-2 bg-primary">Expenses</span> All the
                         time</h1>
-                    <p class="mt-4 font-Montserrat font-medium">Track your daily income and expenses, see where your
+                    <p class="2xl:w-md w-auto mt-4 font-Montserrat font-medium text-xl text-third">Track your daily
+                        income and
+                        expenses, see where
+                        your
                         money
                         goes, and build better
                         spending habits
                         every day.</p>
-                    <p class="mt-4 font-Montserrat font-medium">Log expenses, budgets, contributions, and debts in seconds, then check visual charts and custom colors anytime.</p>
-                    <p class="mt-4 font-Montserrat font-medium">Everything stays saved locally on your device so you can track offline with zero hassle.</p>
+                    <!-- <p class="mt-4 font-Montserrat font-medium">Log expenses, budgets, contributions, and debts in seconds, then check visual charts and custom colors anytime.</p>
+                    <p class="mt-4 font-Montserrat font-medium">Everything stays saved locally on your device so you can track offline with zero hassle.</p> -->
                     <button
                         class="p-3 mt-4 rounded-xl border border-b-5 border-black bg-primary text-white font-Montserrat">Download
                         the
@@ -113,12 +116,12 @@ const faqItems = [
             <div class="2xl:flex flex-row gap-4 mx-auto max-w-7xl w-full">
                 <div data-reveal class="flex justify-center">
                     <img src="/src/assets/OinkTrackAdd.png" alt="OinkTrack add expense screen"
-                        class="drop-shadow-xl w-180">
+                        class="drop-shadow-xl 2xl:w-180 100">
                 </div>
                 <div data-reveal class="flex flex-col gap-4">
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">How it works</p>
                     <h1
-                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-12">
+                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-18 leading-12">
                         A simple way to manage your expenses
                     </h1>
                     <p class="font-medium text-third">Get started in three easy steps and keep your everyday spending
@@ -142,7 +145,7 @@ const faqItems = [
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">Your money at a
                         glance</p>
                     <h1
-                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-12">
+                        class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-18 leading-12">
                         Make smarter choices with a clear spending overview
                     </h1>
                     <p class="font-medium text-third">See your activity, understand your spending patterns, and know how
@@ -158,7 +161,7 @@ const faqItems = [
                 </div>
                 <div data-reveal class="flex justify-center">
                     <img src="/src/assets/OinkTrackDashboard.png" alt="OinkTrack spending dashboard"
-                        class="w-180 drop-shadow-2xl">
+                        class="2xl:w-180 100 drop-shadow-2xl">
                 </div>
             </div>
         </section>
@@ -168,13 +171,16 @@ const faqItems = [
             <div class="mx-auto w-full max-w-4xl">
                 <div data-reveal class="mb-8 text-center">
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">FAQ</p>
-                    <h2 class="mt-2 text-4xl font-extrabold text-secondary font-Montserrat">Frequently asked questions</h2>
+                    <h2 class="mt-2 text-4xl font-extrabold text-secondary font-Montserrat">Frequently asked questions
+                    </h2>
                 </div>
                 <div class="flex flex-col gap-3">
                     <details v-for="faq in faqItems" :key="faq.id" data-reveal class="group rounded-2xl bg-white p-5">
-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-Montserrat font-bold text-secondary">
+                        <summary
+                            class="flex cursor-pointer list-none items-center justify-between gap-4 font-Montserrat font-bold text-secondary">
                             {{ faq.question }}
-                            <ChevronDown aria-hidden="true" class="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                            <ChevronDown aria-hidden="true"
+                                class="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
                         </summary>
                         <p class="mt-3 font-medium text-third">{{ faq.answer }}</p>
                     </details>
@@ -185,7 +191,7 @@ const faqItems = [
         <!-- Download Section -->
         <section id="features" class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10">
             <div class="flex items-center justify-center mx-auto max-w-7xl w-full">
-                <div data-reveal class="flex flex-col items-center p-6 rounded-3xl">
+                <div data-reveal class="flex flex-col items-center p-6 rounded-3xl text-center">
                     <h1
                         class="2xl:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-15">
                         Ready to

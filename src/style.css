@@ -12,7 +12,24 @@
   --color-third: #6C6666;
 }
 
+* {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   overflow-x: hidden;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body,
+#app {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
