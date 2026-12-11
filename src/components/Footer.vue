@@ -39,7 +39,7 @@
                 </ul>
             </div>
         </div>
-        <div class="mx-auto mt-8 w-full max-w-7xl border-t border-white/20 pt-4 text-center text-sm text-white/60">
+        <div class="flex items-center justify-between mx-auto mt-8 w-full max-w-7xl border-t border-white/20 pt-4 text-center text-sm text-white/60">
             <p>&copy; 2026 OinkTrack. All rights reserved.</p>
             <p class="mt-1">Designed and developed by Jervin.</p>
         </div>

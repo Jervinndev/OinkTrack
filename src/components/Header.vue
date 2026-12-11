@@ -19,7 +19,7 @@ const isMenuOpen = ref(false)
                 <ul class="flex gap-4 font-Montserrat font-medium text-secondary">
                     <a href="#home">Home</a>
                     <a href="#features">Features</a>
-                    <a href="">FAQ</a>
+                    <a href="#faq">FAQ</a>
                     <a href="#how-it-works">How it works</a>
                 </ul>
             </nav>
@@ -41,7 +41,7 @@ const isMenuOpen = ref(false)
             <ul class="flex flex-col gap-4 font-Montserrat font-medium text-secondary">
                 <li><a href="#home" @click="isMenuOpen = false">Home</a></li>
                 <li><a href="#features" @click="isMenuOpen = false">Features</a></li>
-                <li><a href="" @click="isMenuOpen = false">FAQ</a></li>
+                <li><a href="#faq" @click="isMenuOpen = false">FAQ</a></li>
                 <li><a href="#how-it-works" @click="isMenuOpen = false">How it works</a></li>
                 <button
                     class="p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download

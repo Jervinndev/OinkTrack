@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ReceiptText, PiggyBank, CirclePlus, UtensilsCrossed, CreditCard, ChartNoAxesColumn } from '@lucide/vue'
+import { ReceiptText, PiggyBank, CirclePlus, UtensilsCrossed, CreditCard, ChartNoAxesColumn, ChevronDown } from '@lucide/vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -53,6 +53,14 @@ const insights = [
     { id: 1, icon: ReceiptText, title: "See your activity", par: "Keep your recent expenses together in one clear overview." },
     { id: 2, icon: UtensilsCrossed, title: "Understand categories", par: "Spot which kinds of purchases take the biggest share." },
     { id: 3, icon: CreditCard, title: "Stay within budget", par: "Use your remaining balance to make more confident choices." },
+]
+
+const faqItems = [
+    { id: 1, question: "What is OinkTrack?", answer: "OinkTrack helps you record everyday expenses and keep an eye on your spending." },
+    { id: 2, question: "How do I add an expense?", answer: "Open the add expense screen, enter the purchase details, and save it to your records." },
+    { id: 3, question: "Can I set a monthly budget?", answer: "Yes. Set a monthly spending limit and check your remaining budget as you log expenses." },
+    { id: 4, question: "Can I see what categories I spend on most?", answer: "Yes. Review your expense categories to see where your money is going." },
+    { id: 5, question: "Is OinkTrack free to use?", answer: "Yes. OinkTrack is free to use." },
 ]
 </script>
 
@@ -149,6 +157,25 @@ const insights = [
                 <div data-reveal class="flex justify-center">
                     <img src="/src/assets/OinkTrackDashboard.png" alt="OinkTrack spending dashboard"
                         class="w-180 drop-shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="w-full flex items-center justify-center p-4 2xl:py-20 py-12">
+            <div class="mx-auto w-full max-w-4xl">
+                <div data-reveal class="mb-8 text-center">
+                    <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">FAQ</p>
+                    <h2 class="mt-2 text-4xl font-extrabold text-secondary font-Montserrat">Frequently asked questions</h2>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <details v-for="faq in faqItems" :key="faq.id" data-reveal class="group rounded-2xl bg-white p-5">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-Montserrat font-bold text-secondary">
+                            {{ faq.question }}
+                            <ChevronDown aria-hidden="true" class="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                        </summary>
+                        <p class="mt-3 font-medium text-third">{{ faq.answer }}</p>
+                    </details>
                 </div>
             </div>
         </section>
