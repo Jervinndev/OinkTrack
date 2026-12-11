@@ -79,6 +79,8 @@ const faqItems = [
                         goes, and build better
                         spending habits
                         every day.</p>
+                    <p class="mt-4 font-Montserrat font-medium">Log expenses, budgets, contributions, and debts in seconds, then check visual charts and custom colors anytime.</p>
+                    <p class="mt-4 font-Montserrat font-medium">Everything stays saved locally on your device so you can track offline with zero hassle.</p>
                     <button
                         class="p-3 mt-4 rounded-xl border border-b-5 border-black bg-primary text-white font-Montserrat">Download
                         the
