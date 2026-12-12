@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ReceiptText, PiggyBank, CirclePlus, UtensilsCrossed, CreditCard, ChartNoAxesColumn, ChevronDown } from '@lucide/vue'
+import { ReceiptText, PiggyBank, CirclePlus, UtensilsCrossed, CreditCard, ChartNoAxesColumn, ChevronDown, Smartphone, Code2, Layers, Database } from '@lucide/vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -55,6 +55,15 @@ const insights = [
     { id: 3, icon: CreditCard, title: "Stay within budget", par: "Use your remaining balance to make more confident choices." },
 ]
 
+const techStack = [
+    { name: "React Native", icon: Smartphone },
+    { name: "TypeScript", icon: Code2 },
+    { name: "Expo", icon: Layers },
+    { name: "SQLite", icon: Database },
+    { name: "EAS Build", icon: Smartphone },
+    { name: "React Native Reanimated", icon: Code2, tag: "Recommended" },
+]
+
 const faqItems = [
     { id: 1, question: "What is OinkTrack?", answer: "OinkTrack helps you record everyday expenses and keep an eye on your spending." },
     { id: 2, question: "How do I add an expense?", answer: "Open the add expense screen, enter the purchase details, and save it to your records." },
@@ -67,9 +76,11 @@ const faqItems = [
 <template>
     <main ref="homeRoot">
         <!-- Hero boss -->
-        <section id="home" class="w-full flex items-center justify-center p-4 2xl:pt-45 pt-25">
-            <div class="grid 2xl:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
-                <div data-reveal>
+        <section id="home"
+            class="hero-background 2xl:mask-l-from-80% 2xl:mask-l-to-100%  mask-r-from-80% mask-r-to-100% w-full flex items-center justify-center p-4 2xl:pt-45 pt-25">
+            <div
+                class="relative isolate grid 2xl:grid-cols-2 md:grid-cols-2 grid-cols-1 2xl:gap-4 gap-10 mx-auto max-w-7xl w-full">
+                <div data-reveal class="relative z-10">
                     <h1
                         class="2xl:w-md w-auto 2xl:text-6xl md:text-6xl text-4xl font-extrabold text-secondary font-Montserrat 2xl:leading-20 leading-13">
                         Manage your <span class="text-white p-2 bg-primary">Expenses</span> All the
@@ -89,17 +100,18 @@ const faqItems = [
                         the
                         Apk</button>
                 </div>
-                <div class="relative flex" data-reveal>
+                <div class="relative z-10 flex items-start justify-start" data-reveal>
                     <img src="/src/assets/OinkTrackDashboard.png" alt=""
                         class="absolute 2xl:-top-10 -top-5 2xl:left-50 right-0 md:left-20 z-10 2xl:h-180 md:h-150 h-100 drop-shadow-2xl">
                     <img src="/src/assets/OinkTrackOnboarding.png" alt=""
-                        class="2xl:h-180 h-100 md:h-150 drop-shadow-2xl">
+                        class="relative z-10 2xl:h-180 h-100 md:h-150 drop-shadow-2xl">
                 </div>
             </div>
         </section>
 
         <!-- Features boss -->
-        <section id="features" class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10">
+        <section id="features"
+            class="w-full flex flex-col items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50">
             <div class="grid 2xl:grid-cols-3 md:grid-cols-3 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
                 <div v-for="Fea in features" :key="Fea.id" data-reveal class="bg-white p-6 rounded-3xl">
                     <div class="flex flex-col gap-3">
@@ -111,12 +123,37 @@ const faqItems = [
             </div>
         </section>
 
+        <section class="relative">
+            <div class="mx-auto mt-12 w-full max-w-7xl">
+                <p class="mb-5 text-center font-Montserrat text-sm font-bold uppercase tracking-[0.2em] text-third">
+                    App stack & tooling
+                </p>
+                <div class="mask-l-from-80% mask-l-to-100% mask-r-from-80% mask-r-to-100%"
+                    aria-label="Technologies used to build OinkTrack">
+                    <div class="tech-marquee__track">
+                        <div v-for="index in 4" :key="index" class="tech-marquee__group"
+                            :role="index === 1 ? 'list' : undefined" :aria-hidden="index > 1">
+                            <div v-for="tool in techStack" :key="tool.name" role="listitem"
+                                class="flex items-center gap-3 rounded-full border border-rose-100 bg-white px-6 py-4 shadow-sm">
+                                <component :is="tool.icon" aria-hidden="true" class="size-5 text-primary" />
+                                <span class="whitespace-nowrap font-Montserrat font-bold text-secondary">{{ tool.name
+                                }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white to-transparent">
+            </div>
+        </section>
+
         <!-- How it works -->
         <section id="how-it-works" class="w-full flex items-center justify-center p-4 2xl:pt-30 2xl:pb-30 pt-10">
-            <div class="2xl:flex flex-row gap-4 mx-auto max-w-7xl w-full">
-                <div data-reveal class="flex justify-center">
+            <div class="2xl:flex md:flex flex-row gap-4 mx-auto max-w-7xl w-full">
+                <div data-reveal class="flex justify-center mask-b-from-50% mask-b-to-90%">
                     <img src="/src/assets/OinkTrackAdd.png" alt="OinkTrack add expense screen"
-                        class="drop-shadow-xl 2xl:w-180 100">
+                        class="drop-shadow-xl 2xl:w-150 100">
                 </div>
                 <div data-reveal class="flex flex-col gap-4">
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">How it works</p>
@@ -139,8 +176,8 @@ const faqItems = [
         </section>
 
         <!-- Spending overview -->
-        <section class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-30 pt-10">
-            <div class="2xl:flex flex-row gap-4 mx-auto max-w-7xl w-full">
+        <section class="w-full flex items-center justify-center p-4 2xl:pt-0 2xl:pb-30 pt-10">
+            <div class="2xl:flex md:flex flex-row gap-4 mx-auto max-w-7xl w-full">
                 <div data-reveal class="flex flex-col gap-4">
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">Your money at a
                         glance</p>
@@ -159,7 +196,7 @@ const faqItems = [
                         </div>
                     </div>
                 </div>
-                <div data-reveal class="flex justify-center">
+                <div data-reveal class="flex justify-center mask-b-from-50% mask-b-to-90%">
                     <img src="/src/assets/OinkTrackDashboard.png" alt="OinkTrack spending dashboard"
                         class="2xl:w-180 100 drop-shadow-2xl">
                 </div>
@@ -167,7 +204,7 @@ const faqItems = [
         </section>
 
         <!-- FAQ Section -->
-        <section id="faq" class="w-full flex items-center justify-center p-4 2xl:py-20 py-12">
+        <section id="faq" class="w-full flex items-center justify-center p-4 2xl:pb-20 pb-10">
             <div class="mx-auto w-full max-w-4xl">
                 <div data-reveal class="mb-8 text-center">
                     <p class="font-Montserrat font-semibold uppercase tracking-wider text-primary">FAQ</p>
@@ -189,7 +226,7 @@ const faqItems = [
         </section>
 
         <!-- Download Section -->
-        <section id="features" class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10">
+        <section id="features" class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50">
             <div class="flex items-center justify-center mx-auto max-w-7xl w-full">
                 <div data-reveal class="flex flex-col items-center p-6 rounded-3xl text-center">
                     <h1
@@ -206,3 +243,71 @@ const faqItems = [
         </section>
     </main>
 </template>
+
+<style scoped>
+.hero-background {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 8px 24px inset rgb(190 24 93 / 14%);
+    background-image:
+        linear-gradient(rgb(235 36 109 / 12%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(235 36 109 / 12%) 1px, transparent 1px);
+    background-size: 58px 58px;
+}
+
+@keyframes hero-grid-drift {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-3deg);
+        background-position: 0 0, 0 0;
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(0);
+        background-position: 28px 28px, 28px 28px;
+    }
+}
+
+.tech-marquee__track,
+.tech-marquee__group {
+    display: flex;
+    width: max-content;
+}
+
+.tech-marquee__track {
+    animation: tech-marquee-scroll 24s linear infinite;
+}
+
+.tech-marquee__group {
+    flex-shrink: 0;
+    gap: 1rem;
+    padding-right: 1rem;
+}
+
+.tech-marquee:hover .tech-marquee__track {
+    animation-play-state: paused;
+}
+
+@keyframes tech-marquee-scroll {
+    to {
+        transform: translateX(-25%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-background {
+        animation: none;
+    }
+
+    .tech-marquee {
+        overflow-x: auto;
+        mask-image: none;
+    }
+
+    .tech-marquee__track {
+        animation: none;
+    }
+}
+</style>
