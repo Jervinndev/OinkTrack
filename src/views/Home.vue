@@ -3,10 +3,14 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ReceiptText, PiggyBank, CirclePlus, UtensilsCrossed, CreditCard, ChartNoAxesColumn, ChevronDown, Smartphone, Code2, Layers, Database } from '@lucide/vue'
+import DemoModal from '../components/modals/DemoModal.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const homeRoot = ref(null)
+const apkDownloadUrl = '/application-354363cd-4e91-476c-bdd4-6ac86c816d05.apk'
+const demoContactEmail = ''
+const isDemoModalOpen = ref(false)
 let revealContext
 
 onMounted(() => {
@@ -103,10 +107,16 @@ const downloadUsers = [
                         every day.</p>
                     <!-- <p class="mt-4 font-Montserrat font-medium">Log expenses, budgets, contributions, and debts in seconds, then check visual charts and custom colors anytime.</p>
                     <p class="mt-4 font-Montserrat font-medium">Everything stays saved locally on your device so you can track offline with zero hassle.</p> -->
-                    <button
-                        class="p-3 mt-4 rounded-xl border border-b-5 border-black bg-primary text-white font-Montserrat">Download
-                        the
-                        Apk</button>
+                    <div class="flex gap-2">
+                        <a href="#download"
+                            class="inline-block p-3 mt-4 rounded-xl border border-b-5 border-black bg-primary text-white font-Montserrat">Download
+                            the
+                            Apk</a>
+                        <button type="button" @click="isDemoModalOpen = true"
+                            class="inline-block p-3 mt-4 rounded-xl border border-b-5 border-black bg-white text-gray-800 font-Montserrat">Try
+                            Demo Cloud</button>
+                    </div>
+
                     <div class="mt-5 flex items-center" aria-label="1,200+ people downloaded OinkTrack">
                         <div v-for="(user, index) in downloadUsers" :key="user.id"
                             class="size-11 overflow-hidden rounded-full border-3 border-white bg-rose-100 shadow-sm"
@@ -127,6 +137,33 @@ const downloadUsers = [
             </div>
         </section>
 
+
+        <section class="relative">
+            <div class="mx-auto mt-12 w-full max-w-7xl">
+                <p
+                    class="mb-5 2xl:pl-0 pl-4 text-start font-Montserrat text-sm font-bold uppercase tracking-[0.2em] text-third">
+                    App stack & tooling
+                </p>
+                <div class="mask-l-from-80% mask-l-to-100% mask-r-from-80% mask-r-to-100% pb-5"
+                    aria-label="Technologies used to build OinkTrack">
+                    <div class="tech-marquee__track">
+                        <div v-for="index in 4" :key="index" class="tech-marquee__group"
+                            :role="index === 1 ? 'list' : undefined" :aria-hidden="index > 1">
+                            <div v-for="tool in techStack" :key="tool.name" role="listitem"
+                                class="flex items-center gap-3 rounded-full border border-rose-100/40 bg-white px-6 py-2 shadow-xs">
+                                <component :is="tool.icon" aria-hidden="true" class="size-5 text-primary" />
+                                <span class="whitespace-nowrap font-Montserrat font-bold text-secondary">{{ tool.name
+                                }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white to-transparent">
+            </div>
+        </section>
+
         <!-- Features boss -->
         <section id="features"
             class="w-full flex flex-col items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50/40">
@@ -141,30 +178,6 @@ const downloadUsers = [
             </div>
         </section>
 
-        <section class="relative">
-            <div class="mx-auto mt-12 w-full max-w-7xl">
-                <p class="mb-5 text-center font-Montserrat text-sm font-bold uppercase tracking-[0.2em] text-third">
-                    App stack & tooling
-                </p>
-                <div class="mask-l-from-80% mask-l-to-100% mask-r-from-80% mask-r-to-100%"
-                    aria-label="Technologies used to build OinkTrack">
-                    <div class="tech-marquee__track">
-                        <div v-for="index in 4" :key="index" class="tech-marquee__group"
-                            :role="index === 1 ? 'list' : undefined" :aria-hidden="index > 1">
-                            <div v-for="tool in techStack" :key="tool.name" role="listitem"
-                                class="flex items-center gap-3 rounded-full border border-rose-100 bg-white px-6 py-4 shadow-sm">
-                                <component :is="tool.icon" aria-hidden="true" class="size-5 text-primary" />
-                                <span class="whitespace-nowrap font-Montserrat font-bold text-secondary">{{ tool.name
-                                    }}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white to-transparent">
-            </div>
-        </section>
 
         <!-- How it works -->
         <section id="how-it-works" class="w-full flex items-center justify-center p-4 2xl:pt-30 2xl:pb-30 pt-10">
@@ -244,8 +257,8 @@ const downloadUsers = [
         </section>
 
         <!-- Download Section -->
-        <section id="features"
-            class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50/40">
+        <section id="download"
+            class="scroll-mt-24 w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50/40">
             <div class="flex items-center justify-center mx-auto max-w-7xl w-full">
                 <div data-reveal class="flex flex-col items-center p-6 rounded-3xl text-center">
                     <h1
@@ -254,12 +267,13 @@ const downloadUsers = [
                         Start Tracking?</h1>
                     <p>Download the APK and start managing your daily money right away—the app is completely free to
                         use.</p>
-                    <button
+                    <a :href="apkDownloadUrl" download
                         class="p-3 w-fit mt-4 rounded-xl border border-b-5 border-black bg-primary text-white font-Montserrat">Download
-                        Apk</button>
+                        Apk</a>
                 </div>
             </div>
         </section>
+        <DemoModal v-model="isDemoModalOpen" :developer-email="demoContactEmail" />
     </main>
 </template>
 

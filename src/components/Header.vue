@@ -24,9 +24,9 @@ const isMenuOpen = ref(false)
                 </ul>
             </nav>
             <div>
-                <button
+                <a href="#download"
                     class="2xl:flex hidden p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
-                    Apk</button>
+                    Apk</a>
             </div>
             <button type="button" class="2xl:hidden rounded-lg p-2 text-secondary bg-rose-50"
                 :aria-expanded="isMenuOpen" aria-controls="mobile-navigation"
@@ -44,9 +44,9 @@ const isMenuOpen = ref(false)
                     <li><a href="#features" @click="isMenuOpen = false">Features</a></li>
                     <li><a href="#faq" @click="isMenuOpen = false">FAQ</a></li>
                     <li><a href="#how-it-works" @click="isMenuOpen = false">How it works</a></li>
-                    <button
-                        class="p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
-                        Apk</button>
+                    <li><a href="#download" @click="isMenuOpen = false"
+                            class="inline-block p-2 border border-b-5 border-black rounded-xl bg-primary text-white font-Montserrat">Download
+                            Apk</a></li>
                 </ul>
             </nav>
         </Transition>
