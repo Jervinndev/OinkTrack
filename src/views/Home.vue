@@ -109,11 +109,11 @@ const downloadUsers = [
                     <p class="mt-4 font-Montserrat font-medium">Everything stays saved locally on your device so you can track offline with zero hassle.</p> -->
                     <div class="flex gap-2">
                         <a href="#download"
-                            class="inline-block p-3 mt-4 rounded-xl border border-b-5 border-black bg-primary text-white font-Montserrat">Download
+                            class="inline-block p-3 mt-4 rounded-xl text-sm border border-b-5 border-black bg-primary text-white font-Montserrat">Download
                             the
                             Apk</a>
                         <button type="button" @click="isDemoModalOpen = true"
-                            class="inline-block p-3 mt-4 rounded-xl border border-b-5 border-black bg-white text-gray-800 font-Montserrat">Try
+                            class="inline-block p-3 mt-4 rounded-xl text-sm border border-b-5 border-black bg-white text-gray-800 font-Montserrat">Try
                             Demo Cloud</button>
                     </div>
 
@@ -153,7 +153,7 @@ const downloadUsers = [
                                 class="flex items-center gap-3 rounded-full border border-rose-100/40 bg-white px-6 py-2 shadow-xs">
                                 <component :is="tool.icon" aria-hidden="true" class="size-5 text-primary" />
                                 <span class="whitespace-nowrap font-Montserrat font-bold text-secondary">{{ tool.name
-                                }}</span>
+                                    }}</span>
                             </div>
                         </div>
                     </div>
