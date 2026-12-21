@@ -71,6 +71,14 @@ const faqItems = [
     { id: 4, question: "Can I see what categories I spend on most?", answer: "Yes. Review your expense categories to see where your money is going." },
     { id: 5, question: "Is OinkTrack free to use?", answer: "Yes. OinkTrack is free to use." },
 ]
+
+const downloadUsers = [
+    { id: 1, image: "https://i.pravatar.cc/96?img=12", name: "OinkTrack user" },
+    { id: 2, image: "https://i.pravatar.cc/96?img=32", name: "OinkTrack user" },
+    { id: 3, image: "https://i.pravatar.cc/96?img=47", name: "OinkTrack user" },
+    { id: 4, image: "https://i.pravatar.cc/96?img=5", name: "OinkTrack user" },
+]
+
 </script>
 
 <template>
@@ -99,19 +107,29 @@ const faqItems = [
                         class="p-3 mt-4 rounded-xl border border-b-5 border-black bg-primary text-white font-Montserrat">Download
                         the
                         Apk</button>
+                    <div class="mt-5 flex items-center" aria-label="1,200+ people downloaded OinkTrack">
+                        <div v-for="(user, index) in downloadUsers" :key="user.id"
+                            class="size-11 overflow-hidden rounded-full border-3 border-white bg-rose-100 shadow-sm"
+                            :class="index > 0 ? '-ml-2' : ''" :title="user.name">
+                            <img :src="user.image" :alt="user.name" class="size-full object-cover">
+                        </div>
+                        <p class="ml-3 font-Montserrat font-medium text-secondary">1,200+ people downloaded</p>
+                    </div>
                 </div>
                 <div class="relative z-10 flex items-start justify-start" data-reveal>
                     <img src="/src/assets/OinkTrackDashboard.png" alt=""
                         class="absolute 2xl:-top-10 -top-5 2xl:left-50 right-0 md:left-20 z-10 2xl:h-180 md:h-150 h-100 drop-shadow-2xl">
                     <img src="/src/assets/OinkTrackOnboarding.png" alt=""
                         class="relative z-10 2xl:h-180 h-100 md:h-150 drop-shadow-2xl">
+                    <!-- <img src="/src/assets/Gemini_Generated_Image_6d89f19f6bcdd142.png" alt=""
+                        class="absolute z-30 -right-40"> -->
                 </div>
             </div>
         </section>
 
         <!-- Features boss -->
         <section id="features"
-            class="w-full flex flex-col items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50">
+            class="w-full flex flex-col items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50/40">
             <div class="grid 2xl:grid-cols-3 md:grid-cols-3 grid-cols-1 gap-4 mx-auto max-w-7xl w-full">
                 <div v-for="Fea in features" :key="Fea.id" data-reveal class="bg-white p-6 rounded-3xl">
                     <div class="flex flex-col gap-3">
@@ -137,7 +155,7 @@ const faqItems = [
                                 class="flex items-center gap-3 rounded-full border border-rose-100 bg-white px-6 py-4 shadow-sm">
                                 <component :is="tool.icon" aria-hidden="true" class="size-5 text-primary" />
                                 <span class="whitespace-nowrap font-Montserrat font-bold text-secondary">{{ tool.name
-                                }}</span>
+                                    }}</span>
                             </div>
                         </div>
                     </div>
@@ -226,7 +244,8 @@ const faqItems = [
         </section>
 
         <!-- Download Section -->
-        <section id="features" class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50">
+        <section id="features"
+            class="w-full flex items-center justify-center p-4 2xl:pt-20 2xl:pb-20 pt-10 bg-rose-50/40">
             <div class="flex items-center justify-center mx-auto max-w-7xl w-full">
                 <div data-reveal class="flex flex-col items-center p-6 rounded-3xl text-center">
                     <h1
